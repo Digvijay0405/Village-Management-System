@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GramConnect - Village Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🏘️</div>
+
+            <div>
+                <h2>GramConnect</h2>
+                <span>Village Management</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" onclick="showPage('dashboard-page'); return false;">
+                🏠 <span>Dashboard</span>
+            </a>
+
+            <a href="#" onclick="showPage('residents-page'); return false;">
+                👥 <span>Residents</span>
+            </a>
+
+            <a href="#" onclick="showPage('complaints-page'); return false;">
+                📝 <span>Complaints</span>
+            </a>
+
+            <a href="#" onclick="showPage('schemes-page'); return false;">
+                📋 <span>Schemes</span>
+            </a>
+
+            <a href="#" onclick="showPage('payments-page'); return false;">
+                💳 <span>Payments</span>
+            </a>
+
+            <a href="#" onclick="showPage('announcements-page'); return false;">
+                📢 <span>Announcements</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#">
+                ⚙️ <span>Settings</span>
+            </a>
+
+            <a href="#">
+                🚪 <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard-page" class="page active">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to GramConnect Village Management System</p>
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div>
+                        <span>Total Residents</span>
+                        <h2 id="totalResidents">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div>
+                        <span>Complaints</span>
+                        <h2 id="totalComplaints">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div>
+                        <span>Government Schemes</span>
+                        <h2 id="totalSchemes">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💳</div>
+                    <div>
+                        <span>Total Payments</span>
+                        <h2 id="totalPayments">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Recent Announcements</h2>
+
+                <div id="dashboardAnnouncements">
+                    <p>No announcements available.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESIDENTS ================= -->
+
+        <section id="residents-page" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Residents</h1>
+                    <p>Manage village residents</p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openResidentModal()">
+
+                    + Add Resident
+
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="residentsTableBody">
+
+                            <tr>
+                                <td colspan="6" style="text-align:center;">
+                                    Loading residents...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= COMPLAINTS ================= -->
+
+        <section id="complaints-page" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Complaints</h1>
+                    <p>Manage village complaints</p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openComplaintModal()">
+
+                    + Add Complaint
+
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Resident</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="complaintsTableBody">
+
+                            <tr>
+                                <td colspan="6" style="text-align:center;">
+                                    Loading complaints...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SCHEMES ================= -->
+
+        <section id="schemes-page" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Government Schemes</h1>
+                    <p>Manage government schemes</p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openSchemeModal()">
+
+                    + Add Scheme
+
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Scheme Name</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="schemesTableBody">
+
+                            <tr>
+                                <td colspan="6" style="text-align:center;">
+                                    Loading schemes...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PAYMENTS ================= -->
+
+        <section id="payments-page" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Payments</h1>
+                    <p>Manage village payments and transactions</p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openPaymentModal()">
+
+                    + Add Payment
+
+                </button>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">💰</div>
+
+                    <div>
+                        <span>Total Payments</span>
+                        <h2 id="paymentCount">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">💵</div>
+
+                    <div>
+                        <span>Total Amount</span>
+                        <h2 id="totalPaymentAmount">₹0</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">✅</div>
+
+                    <div>
+                        <span>Completed</span>
+                        <h2 id="completedPayments">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Resident</th>
+                                <th>Amount</th>
+                                <th>Payment Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="paymentsTableBody">
+
+                            <tr>
+                                <td colspan="6" style="text-align:center;">
+                                    Loading payments...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANNOUNCEMENTS ================= -->
+
+        <section id="announcements-page" class="page">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Announcements</h1>
+                    <p>Village announcements and notices</p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openAnnouncementModal()">
+
+                    + Add Announcement
+
+                </button>
+
+            </div>
+
+            <div
+                id="announcementsContainer"
+                class="announcements-grid">
+
+                <div class="card">
+
+                    <p style="text-align:center;">
+                        Loading announcements...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     RESIDENT MODAL
+===================================================== -->
+
+<div id="residentModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Resident</h2>
+
+            <button onclick="closeResidentModal()">×</button>
+
+        </div>
+
+        <form id="residentForm" onsubmit="addResident(event)">
+
+            <input
+                type="text"
+                id="residentName"
+                placeholder="Full Name"
+                required>
+
+            <input
+                type="email"
+                id="residentEmail"
+                placeholder="Email"
+                required>
+
+            <input
+                type="text"
+                id="residentPhone"
+                placeholder="Phone Number"
+                required>
+
+            <input
+                type="text"
+                id="residentAddress"
+                placeholder="Address"
+                required>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Resident
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     COMPLAINT MODAL
+===================================================== -->
+
+<div id="complaintModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Complaint</h2>
+
+            <button onclick="closeComplaintModal()">×</button>
+
+        </div>
+
+        <form
+            id="complaintForm"
+            onsubmit="addComplaint(event)">
+
+            <input
+                type="text"
+                id="complaintResidentName"
+                placeholder="Resident Name"
+                required>
+
+            <input
+                type="text"
+                id="complaintTitle"
+                placeholder="Complaint Title"
+                required>
+
+            <textarea
+                id="complaintDescription"
+                placeholder="Complaint Description"
+                rows="4"
+                required></textarea>
+
+            <select id="complaintCategory" required>
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="Water">
+                    Water
+                </option>
+
+                <option value="Electricity">
+                    Electricity
+                </option>
+
+                <option value="Road">
+                    Road
+                </option>
+
+                <option value="Sanitation">
+                    Sanitation
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <select id="complaintPriority" required>
+
+                <option value="">
+                    Select Priority
+                </option>
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Complaint
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SCHEME MODAL
+===================================================== -->
+
+<div id="schemeModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Government Scheme</h2>
+
+            <button onclick="closeSchemeModal()">×</button>
+
+        </div>
+
+        <form
+            id="schemeForm"
+            onsubmit="addScheme(event)">
+
+            <input
+                type="text"
+                id="schemeName"
+                placeholder="Scheme Name"
+                required>
+
+            <textarea
+                id="schemeDescription"
+                placeholder="Scheme Description"
+                rows="4"
+                required></textarea>
+
+            <select id="schemeCategory" required>
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="Housing">
+                    Housing
+                </option>
+
+                <option value="Education">
+                    Education
+                </option>
+
+                <option value="Agriculture">
+                    Agriculture
+                </option>
+
+                <option value="Employment">
+                    Employment
+                </option>
+
+                <option value="Health">
+                    Health
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <textarea
+                id="schemeEligibility"
+                placeholder="Eligibility Criteria"
+                rows="3"
+                required></textarea>
+
+            <select id="schemeStatus" required>
+
+                <option value="Active">
+                    Active
+                </option>
+
+                <option value="Inactive">
+                    Inactive
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Scheme
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PAYMENT MODAL
+===================================================== -->
+
+<div id="paymentModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Payment</h2>
+
+            <button onclick="closePaymentModal()">×</button>
+
+        </div>
+
+        <form
+            id="paymentForm"
+            onsubmit="addPayment(event)">
+
+            <input
+                type="text"
+                id="paymentResidentName"
+                placeholder="Resident Name"
+                required>
+
+            <input
+                type="number"
+                id="paymentAmount"
+                placeholder="Amount"
+                min="1"
+                step="0.01"
+                required>
+
+            <select
+                id="paymentType"
+                required>
+
+                <option value="">
+                    Select Payment Type
+                </option>
+
+                <option value="Property Tax">
+                    Property Tax
+                </option>
+
+                <option value="Water Bill">
+                    Water Bill
+                </option>
+
+                <option value="Maintenance">
+                    Maintenance
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <select
+                id="paymentMethod"
+                required>
+
+                <option value="">
+                    Select Payment Method
+                </option>
+
+                <option value="UPI">
+                    UPI
+                </option>
+
+                <option value="Cash">
+                    Cash
+                </option>
+
+                <option value="Bank Transfer">
+                    Bank Transfer
+                </option>
+
+                <option value="Card">
+                    Card
+                </option>
+
+            </select>
+
+            <input
+                type="text"
+                id="transactionId"
+                placeholder="Transaction ID">
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Payment
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ANNOUNCEMENT MODAL
+===================================================== -->
+
+<div id="announcementModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Announcement</h2>
+
+            <button onclick="closeAnnouncementModal()">×</button>
+
+        </div>
+
+        <form
+            id="announcementForm"
+            onsubmit="addAnnouncement(event)">
+
+            <input
+                type="text"
+                id="announcementTitle"
+                placeholder="Announcement Title"
+                required>
+
+            <textarea
+                id="announcementMessage"
+                placeholder="Announcement Message"
+                rows="5"
+                required></textarea>
+
+            <select
+                id="announcementCategory"
+                required>
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="General">
+                    General
+                </option>
+
+                <option value="Meeting">
+                    Meeting
+                </option>
+
+                <option value="Emergency">
+                    Emergency
+                </option>
+
+                <option value="Event">
+                    Event
+                </option>
+
+                <option value="Notice">
+                    Notice
+                </option>
+
+            </select>
+
+            <select
+                id="announcementPriority"
+                required>
+
+                <option value="">
+                    Select Priority
+                </option>
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Publish Announcement
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     ADD COMPLAINT MODAL
+===================================================== -->
+
+<div id="complaintModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Complaint</h2>
+
+            <button onclick="closeComplaintModal()">
+                ×
+            </button>
+
+        </div>
+
+        <form id="complaintForm">
+
+            <input
+                type="text"
+                id="complaintResident"
+                placeholder="Resident Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="complaintTitle"
+                placeholder="Complaint Title"
+                required
+            >
+
+            <textarea
+                id="complaintDescription"
+                placeholder="Complaint Description"
+                rows="4"
+                required
+            ></textarea>
+
+            <select
+                id="complaintCategory"
+                required
+            >
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="Water">
+                    Water
+                </option>
+
+                <option value="Road">
+                    Road
+                </option>
+
+                <option value="Electricity">
+                    Electricity
+                </option>
+
+                <option value="Sanitation">
+                    Sanitation
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <select
+                id="complaintPriority"
+                required
+            >
+
+                <option value="">
+                    Select Priority
+                </option>
+
+                <option value="LOW">
+                    Low
+                </option>
+
+                <option value="MEDIUM">
+                    Medium
+                </option>
+
+                <option value="HIGH">
+                    High
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Complaint
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     ADD COMPLAINT MODAL
+===================================================== -->
+
+<div id="complaintModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Complaint</h2>
+
+            <button onclick="closeComplaintModal()">
+                ×
+            </button>
+
+        </div>
+
+        <form id="complaintForm">
+
+            <input
+                type="text"
+                id="complaintResident"
+                placeholder="Resident Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="complaintTitle"
+                placeholder="Complaint Title"
+                required
+            >
+
+            <textarea
+                id="complaintDescription"
+                placeholder="Complaint Description"
+                rows="4"
+                required
+            ></textarea>
+
+            <select
+                id="complaintCategory"
+                required
+            >
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="Water">
+                    Water
+                </option>
+
+                <option value="Road">
+                    Road
+                </option>
+
+                <option value="Electricity">
+                    Electricity
+                </option>
+
+                <option value="Sanitation">
+                    Sanitation
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+            <select
+                id="complaintPriority"
+                required
+            >
+
+                <option value="">
+                    Select Priority
+                </option>
+
+                <option value="LOW">
+                    Low
+                </option>
+
+                <option value="MEDIUM">
+                    Medium
+                </option>
+
+                <option value="HIGH">
+                    High
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Complaint
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
